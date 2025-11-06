@@ -1,172 +1,246 @@
 <!DOCTYPE html>
 <html lang="uz">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kundalik Chiqimlar Daftari</title>
-  <style>
-    body {
-      font-family: "Segoe UI", sans-serif;
-      background: #f8fafc;
-      margin: 0;
-      padding: 20px;
-      color: #0f172a;
-    }
-    h1 {
-      text-align: center;
-      color: #1e293b;
-    }
-    .container {
-      max-width: 750px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    input, button {
-      width: 100%;
-      padding: 10px;
-      margin: 6px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 16px;
-    }
-    button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #1d4ed8;
-    }
-    .day-block {
-      background: #f1f5f9;
-      margin-top: 15px;
-      border-radius: 10px;
-      padding: 10px 15px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-    }
-    th, td {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 8px;
-      text-align: center;
-    }
-    th {
-      background: #e2e8f0;
-    }
-    tfoot td {
-      font-weight: bold;
-      background: #f8fafc;
-    }
-    .total {
-      margin-top: 15px;
-      text-align: right;
-      font-size: 18px;
-      font-weight: bold;
-    }
-    @media(max-width:600px){
-      body{padding:10px;}
-      .container{padding:15px;}
-      table{font-size:14px;}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kundalik Kirim-Chiqimlar Daftari</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .day-block {
+            background: #f1f5f9;
+            margin-top: 15px;
+            border-radius: 10px;
+            padding: 10px 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            background: #f8fafc;
+        }
+
+        .income {
+            color: green;
+            font-weight: 600;
+        }
+
+        .expense {
+            color: red;
+            font-weight: 600;
+        }
+
+        .totals {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>🧾 Kundalik Chiqimlar</h1>
+   
+    <h1>📘 Kundalik Kirim va Chiqimlar</h1>
 
-  <div class="container">
-    <label>Sana:</label>
-    <input type="date" id="date">
+    <div class="container">
+        <label>Sana:</label>
+        <input type="date" id="date">
 
-    <label>Chiqim turi:</label>
-    <input type="text" id="type" placeholder="Masalan: oziq-ovqat, transport...">
+        <label>Tur (Kirim yoki Chiqim):</label>
+        <select id="category">
+            <option value="">Tanlang...</option>
+            <option value="kirim">Kirim (daromad)</option>
+            <option value="chiqim">Chiqim (xarajat)</option>
+        </select>
 
-    <label>Chiqim summasi (so'm):</label>
-    <input type="number" id="amount" placeholder="Masalan: 25000">
+        <label>Tavsif:</label>
+        <input type="text" id="type" placeholder="Masalan: Ish haqi, oziq-ovqat...">
 
-    <button onclick="addExpense()">➕ Qo‘shish</button>
+        <label>Summasi (so'm):</label>
+        <input type="number" id="amount" placeholder="Masalan: 50000">
 
-    <div id="expenses"></div>
+        <button onclick="addRecord()">➕ Qo‘shish</button>
 
-    <div class="total">Umumiy chiqim: <span id="grandTotal">0</span> so‘m</div>
-  </div>
+        <div id="records"></div>
 
-  <script>
-    let expenses = JSON.parse(localStorage.getItem("chiqimlar")) || {};
+        <div class="totals">
+            💰 Umumiy kirim: <span id="totalIncome">0</span> so‘m<br>
+            💸 Umumiy chiqim: <span id="totalExpense">0</span> so‘m<br>
+            ⚖️ Sof foyda (balans): <span id="netProfit">0</span> so‘m
+        </div>
+    </div>
 
-    function renderExpenses() {
-      const container = document.getElementById("expenses");
-      const grandTotalElem = document.getElementById("grandTotal");
-      container.innerHTML = "";
-      let grandTotal = 0;
+    <script>
+        let records = JSON.parse(localStorage.getItem("kirimChiqimlar")) || {};
 
-      // Sana bo‘yicha chiqarish
-      for (const date in expenses) {
-        const dayData = expenses[date];
-        let dayTotal = 0;
+        function renderRecords() {
+            const container = document.getElementById("records");
+            const totalIncomeElem = document.getElementById("totalIncome");
+            const totalExpenseElem = document.getElementById("totalExpense");
+            const netProfitElem = document.getElementById("netProfit");
+            container.innerHTML = "";
+            let totalIncome = 0;
+            let totalExpense = 0;
 
-        const block = document.createElement("div");
-        block.classList.add("day-block");
-        block.innerHTML = `<h3>📅 ${date}</h3>
+            for (const date in records) {
+                const dayData = records[date];
+                let dayIncome = 0;
+                let dayExpense = 0;
+
+                const block = document.createElement("div");
+                block.classList.add("day-block");
+                block.innerHTML = `<h3>📅 ${date}</h3>
           <table>
             <thead>
               <tr>
-                <th>Turi</th>
+                <th>Tur</th>
+                <th>Tavsif</th>
                 <th>Summasi (so'm)</th>
               </tr>
             </thead>
-            <tbody id="day-${date.replaceAll("-", "")}">
-            </tbody>
+            <tbody id="day-${date.replaceAll("-", "")}"></tbody>
             <tfoot>
-              <tr><td>Jami:</td><td id="sum-${date.replaceAll("-", "")}">0</td></tr>
+              <tr>
+                <td colspan="2">Jami kirim:</td>
+                <td id="inc-${date.replaceAll("-", "")}">0</td>
+              </tr>
+              <tr>
+                <td colspan="2">Jami chiqim:</td>
+                <td id="exp-${date.replaceAll("-", "")}">0</td>
+              </tr>
             </tfoot>
           </table>`;
 
-        const tbody = block.querySelector(`#day-${date.replaceAll("-", "")}`);
+                const tbody = block.querySelector(`#day-${date.replaceAll("-", "")}`);
 
-        dayData.forEach(item => {
-          const row = document.createElement("tr");
-          row.innerHTML = `<td>${item.type}</td><td>${item.amount.toLocaleString()}</td>`;
-          tbody.appendChild(row);
-          dayTotal += item.amount;
-        });
+                dayData.forEach(item => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+            <td class="${item.category === 'kirim' ? 'income' : 'expense'}">
+              ${item.category === 'kirim' ? 'Kirim' : 'Chiqim'}
+            </td>
+            <td>${item.type}</td>
+            <td>${item.amount.toLocaleString()}</td>`;
+                    tbody.appendChild(row);
 
-        block.querySelector(`#sum-${date.replaceAll("-", "")}`).textContent = dayTotal.toLocaleString();
-        grandTotal += dayTotal;
-        container.appendChild(block);
-      }
+                    if (item.category === "kirim") dayIncome += item.amount;
+                    else dayExpense += item.amount;
+                });
 
-      grandTotalElem.textContent = grandTotal.toLocaleString();
-    }
+                block.querySelector(`#inc-${date.replaceAll("-", "")}`).textContent = dayIncome.toLocaleString();
+                block.querySelector(`#exp-${date.replaceAll("-", "")}`).textContent = dayExpense.toLocaleString();
 
-    function addExpense() {
-      const date = document.getElementById("date").value;
-      const type = document.getElementById("type").value.trim();
-      const amount = Number(document.getElementById("amount").value);
+                totalIncome += dayIncome;
+                totalExpense += dayExpense;
 
-      if (!date || !type || !amount) {
-        alert("Iltimos, barcha maydonlarni to‘ldiring!");
-        return;
-      }
+                container.appendChild(block);
+            }
 
-      if (!expenses[date]) expenses[date] = [];
-      expenses[date].push({ type, amount });
+            totalIncomeElem.textContent = totalIncome.toLocaleString();
+            totalExpenseElem.textContent = totalExpense.toLocaleString();
+            netProfitElem.textContent = (totalIncome - totalExpense).toLocaleString();
+        }
 
-      localStorage.setItem("chiqimlar", JSON.stringify(expenses));
+        function addRecord() {
+            const date = document.getElementById("date").value;
+            const category = document.getElementById("category").value;
+            const type = document.getElementById("type").value.trim();
+            const amount = Number(document.getElementById("amount").value);
 
-      document.getElementById("type").value = "";
-      document.getElementById("amount").value = "";
+            if (!date || !category || !type || !amount) {
+                alert("Iltimos, barcha maydonlarni to‘ldiring!");
+                return;
+            }
 
-      renderExpenses();
-    }
+            if (!records[date]) records[date] = [];
+            records[date].push({ category, type, amount });
 
-    renderExpenses();
-  </script>
+            localStorage.setItem("kirimChiqimlar", JSON.stringify(records));
+
+            document.getElementById("type").value = "";
+            document.getElementById("amount").value = "";
+            document.getElementById("category").value = "";
+
+            renderRecords();
+        }
+
+        renderRecords();
+    </script>
 </body>
+
 </html>
